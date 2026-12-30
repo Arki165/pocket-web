@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 const remoteLibrary=true;
-const paths={home:'M3 9 12 2l9 7v11q0 1-1 1h-5v-8H9v8H4q-1 0-1-1z',folder:'M2 5q0-2 2-2h6l3 3h7q2 0 2 2v10q0 2-2 2H4q-2 0-2-2z M2 10h20',cards:'M4 13 2 5l13-3 1 4M8 8h13v13H8z M11 13h7m-7 4h4',check:'M4 12l5 5L20 6',sync:'M4 10a8 8 0 0 1 14-4l2 3m0-5v5h-5M20 14A8 8 0 0 1 6 18l-2-3m0 5v-5h5',bolt:'M14 2 4 14h7l-1 8 10-12h-7z',back:'m15 5-7 7 7 7',more:'m9 5 7 7-7 7',arrow:'M3 12h17m-7-7 7 7-7 7',search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0zm-2 5 6 6',save:'M6 3h12v18l-6-4-6 4z',book:'M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15',code:'m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',db:'M3 6a9 3 0 1 0 18 0 9 3 0 1 0-18 0v12a9 3 0 1 0 18 0V6M3 12a9 3 0 1 0 18 0',net:'M9 2h6v6H9zM2 16h6v6H2zm14 0h6v6h-6zM12 8v4M5 16v-4h14v4',os:'M2 4h20v13H2zM12 17v4m-5 0h10M6 8l2 2-2 2m5 0h4',ok:'M21 12a9 9 0 1 1-9-9q2 0 3 .6M8 11l4 4 9-10',cloud:'M5 17a5 5 0 0 1 1-10 7 7 0 0 1 13 2 4 4 0 0 1 0 8M9 15l3 3 5-6',wifi:'M3 3l18 18M3 8a15 15 0 0 1 3-2m4-1q6-1 11 3M6 12q2-2 4-2m5 0 3 2M9 16q3-2 6 0M12 20v.2',close:'M5 5l14 14m0-14L5 19',down:'M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5'}
+const paths={plus:'M5 12h14M12 5v14',edit:'m15 5 4 4M4 20l5-1L21 7l-4-4L5 15z',calendar:'M4 5h16v16H4z M4 10h16 M8 3v4m8-4v4m-8 7h3m-3 3h7',external:'M7 17 18 6M8 6h10v10',home:'M3 9 12 2l9 7v11q0 1-1 1h-5v-8H9v8H4q-1 0-1-1z',folder:'M2 5q0-2 2-2h6l3 3h7q2 0 2 2v10q0 2-2 2H4q-2 0-2-2z M2 10h20',cards:'M4 13 2 5l13-3 1 4M8 8h13v13H8z M11 13h7m-7 4h4',check:'M4 12l5 5L20 6',sync:'M4 10a8 8 0 0 1 14-4l2 3m0-5v5h-5M20 14A8 8 0 0 1 6 18l-2-3m0 5v-5h5',bolt:'M14 2 4 14h7l-1 8 10-12h-7z',back:'m15 5-7 7 7 7',more:'m9 5 7 7-7 7',arrow:'M3 12h17m-7-7 7 7-7 7',search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0zm-2 5 6 6',save:'M6 3h12v18l-6-4-6 4z',book:'M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15',code:'m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',db:'M3 6a9 3 0 1 0 18 0 9 3 0 1 0-18 0v12a9 3 0 1 0 18 0V6M3 12a9 3 0 1 0 18 0',net:'M9 2h6v6H9zM2 16h6v6H2zm14 0h6v6h-6zM12 8v4M5 16v-4h14v4',os:'M2 4h20v13H2zM12 17v4m-5 0h10M6 8l2 2-2 2m5 0h4',ok:'M21 12a9 9 0 1 1-9-9q2 0 3 .6M8 11l4 4 9-10',cloud:'M5 17a5 5 0 0 1 1-10 7 7 0 0 1 13 2 4 4 0 0 1 0 8M9 15l3 3 5-6',wifi:'M3 3l18 18M3 8a15 15 0 0 1 3-2m4-1q6-1 11 3M6 12q2-2 4-2m5 0 3 2M9 16q3-2 6 0M12 20v.2',close:'M5 5l14 14m0-14L5 19',down:'M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5'}
 function i(k,n=21,fill=false){return `<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="${fill?'currentColor':'none'}" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]}"/></svg>`}
 const mark='<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#6048c3"/><path d="M7 9h18v10l-9 6-9-6Z" fill="#fff"/><path d="M11 14l5 4 5-4" stroke="#6048c3" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path fill="#ffc16b" d="M18 5h5v8l-2.5-2-2.5 2z"/></svg>'
 const art=`<svg class="art" viewBox="0 0 158 166" aria-hidden="true"><g fill="#ffc775"><path d="M23 13q1 10 10 11-9 1-10 11-1-10-10-11 9-1 10-11M135 112q2 12 13 13-11 2-13 13-1-12-13-13 12-1 13-13"/><circle cx="142" cy="51" r="3"/></g><path d="M5 83Q37 20 119 35T134 148" stroke="#b09bff" stroke-dasharray="3 5" stroke-width="1.6" fill="none"/><g transform="rotate(-12 76 90)"><path fill="#ff9546" d="M20 53q0-7 7-7h34l9 10h54v81H20z"/><rect x="37" y="34" width="79" height="94" rx="6" fill="#d0bcff" transform="rotate(18 76 90)"/><rect x="32" y="28" width="78" height="102" rx="6" fill="#fff6de" transform="rotate(6 76 90)"/><path d="M49 48h30m-30 9h42m-42 9h32" stroke="#b3a2eb" stroke-width="4" stroke-linecap="round"/><path d="M85 34h14v31l-7-5-7 5" fill="#ff7f5e"/><path fill="#ffbc63" d="M20 70q1 7 8 7h94q8 0 7 9l-5 46q0 9-9 9H29q-9 0-9-9z"/><path d="M25 86h99l-5 48H26z" fill="none" stroke="#b85d30" stroke-dasharray="3 4"/><g stroke="#63391d" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="m62 101-10 8 10 8m21-16 10 8-10 8m-7-19-7 22"/></g></g><path d="M26 126q1 13 14 14-13 1-14 14-1-13-14-14 13-1 14-14" fill="#fff4e0"/></svg>`
@@ -501,7 +501,12 @@ async function initWorker(){
   if(!navigator.serviceWorker)return
   let controlled=!!navigator.serviceWorker.controller
   navigator.serviceWorker.addEventListener('controllerchange',()=>{
-    if(controlled){location.reload();return}
+    if(controlled){
+      const active=document.querySelector('dialog[open]')
+      if(active)active.addEventListener('close',()=>location.reload(),{once:true})
+      else location.reload()
+      return
+    }
     controlled=true;refreshShell()
   })
   try{
@@ -516,16 +521,565 @@ async function initWorker(){
 }
 
 ;
-const $=q=>document.querySelector(q), head=$('header'), main=$('main'), dialog=$('dialog')
+const parseCalendar = (() => {
+  const maxBytes = 2 * 1024 * 1024
+  const maxEvents = 1000
+  const localZone = 'Asia/Irkutsk'
+  const eventFields = new Set([
+    'DTSTART', 'UID', 'SUMMARY', 'LOCATION', 'STATUS',
+    'RRULE', 'RDATE', 'EXDATE', 'EXRULE', 'RECURRENCE-ID'
+  ])
+  const recurrenceFields = ['RRULE', 'RDATE', 'EXDATE', 'EXRULE', 'RECURRENCE-ID']
+  const invalidFile = () => Error('Не удалось прочитать файл .ics.')
+
+  function checkSize(text) {
+    let bytes = 0
+    for (const char of text) {
+      const code = char.codePointAt(0)
+      bytes += code < 0x80 ? 1 : code < 0x800 ? 2 : code < 0x10000 ? 3 : 4
+      if (bytes > maxBytes) throw Error('Размер файла .ics превышает 2 МБ.')
+    }
+  }
+
+  function unfoldLines(text) {
+    const lines = []
+    for (const line of text.replace(/^\uFEFF/, '').split(/\r\n|\n|\r/)) {
+      if (/^[ \t]/.test(line) && lines.length) lines[lines.length - 1] += line.slice(1)
+      else lines.push(line)
+    }
+    return lines
+  }
+
+  function readField(line, name) {
+    let quoted = false
+    let start = name.length + 1
+    const params = new Map()
+    for (let index = name.length; index < line.length; index++) {
+      const char = line[index]
+      if (char === '"') quoted = !quoted
+      if (quoted || (char !== ':' && char !== ';')) continue
+      if (name === 'DTSTART' && index >= start) {
+        const parameter = line.slice(start, index)
+        const equals = parameter.indexOf('=')
+        const key = (equals < 0 ? parameter : parameter.slice(0, equals)).toUpperCase()
+        if (key === 'TZID' || key === 'VALUE') {
+          if (equals < 0 || params.has(key)) return null
+          const value = parameter.slice(equals + 1)
+          params.set(key, value.startsWith('"') && value.endsWith('"') ? value.slice(1, -1) : value)
+        }
+      }
+      if (char === ':') return {value: line.slice(index + 1), params}
+      start = index + 1
+    }
+    return null
+  }
+
+  function timestamp(year, month, day, hour, minute, second) {
+    const date = new Date(0)
+    date.setUTCFullYear(year, month - 1, day)
+    date.setUTCHours(hour, minute, second, 0)
+    if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 ||
+        date.getUTCDate() !== day || date.getUTCHours() !== hour ||
+        date.getUTCMinutes() !== minute || date.getUTCSeconds() !== second) return NaN
+    return date.getTime()
+  }
+
+  function zonedParts(formatter, instant) {
+    const parts = Object.fromEntries(formatter.formatToParts(instant).map(part => [part.type, part.value]))
+    const year = parts.era === 'BC' ? 1 - Number(parts.year) : Number(parts.year)
+    return [year, Number(parts.month), Number(parts.day), Number(parts.hour), Number(parts.minute), Number(parts.second)]
+  }
+
+  function formatterFor(zone, cache) {
+    if (!cache.has(zone)) {
+      let formatter = null
+      try {
+        formatter = new Intl.DateTimeFormat('en-GB', {
+          timeZone: zone, calendar: 'gregory', numberingSystem: 'latn', era: 'short',
+          year: 'numeric', month: '2-digit', day: '2-digit',
+          hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+        })
+      } catch {
+        // A TZID defined only by VTIMEZONE cannot be resolved by Intl.
+      }
+      cache.set(zone, formatter)
+    }
+    return cache.get(zone)
+  }
+
+  function zonedInstant(formatter, localTime) {
+    let first = Infinity
+    const sampleRange = 36 * 60 * 60 * 1000
+    // Sample on both sides of clock changes and confirm candidates by round trip.
+    for (const offset of [-sampleRange, 0, sampleRange]) {
+      const sample = localTime + offset
+      const candidate = localTime - (timestamp(...zonedParts(formatter, sample)) - sample)
+      if (Number.isFinite(candidate) && timestamp(...zonedParts(formatter, candidate)) === localTime) {
+        first = Math.min(first, candidate)
+      }
+    }
+    return first
+  }
+
+  function readStart(field, formatters) {
+    if (!field) return null
+    const kind = field.params.get('VALUE')?.toUpperCase()
+    const zone = field.params.get('TZID')
+    const match = /^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})(Z)?)?$/i.exec(field.value.trim())
+    if (!match) return null
+    const [, y, m, d, h, min, s, utc] = match
+    const allDay = h === undefined
+    if ((kind !== undefined && kind !== (allDay ? 'DATE' : 'DATE-TIME')) ||
+        (zone !== undefined && (allDay || utc || !zone || zone.length > 100))) return null
+    let parts = [Number(y), Number(m), Number(d), Number(h ?? 0), Number(min ?? 0), Number(s ?? 0)]
+    let instant = timestamp(...parts)
+    if (parts[0] < 1 || !Number.isFinite(instant)) return null
+    if (zone !== undefined) {
+      const source = formatterFor(zone, formatters)
+      if (!source) return null
+      instant = zonedInstant(source, instant)
+      if (!Number.isFinite(instant)) return null
+    }
+    if (utc || zone !== undefined) {
+      const target = formatterFor(localZone, formatters)
+      if (!target) return null
+      parts = zonedParts(target, instant)
+      if (parts[0] < 1 || parts[0] > 9999) return null
+    }
+    const [year, month, day, hour, minute] = parts
+    const pad = (number, width = 2) => String(number).padStart(width, '0')
+    return {date: `${pad(year, 4)}-${pad(month)}-${pad(day)}`, time: allDay ? '' : `${pad(hour)}:${pad(minute)}`}
+  }
+
+  function unescapeText(value) {
+    return value.replace(/\\([nN,;:\\])/g, (_, char) => char.toLowerCase() === 'n' ? '\n' : char)
+  }
+
+  function readLabel(value, limit) {
+    const entities = {amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' '}
+    const decodeEntities = text => text.replace(/&(amp|lt|gt|quot|apos|nbsp|#(?:\d{1,7}|x[\da-f]{1,6}));/gi, (_, entity) => {
+      const key = entity.toLowerCase()
+      if (!key.startsWith('#')) return entities[key]
+      const number = key.startsWith('#x') ? parseInt(key.slice(2), 16) : Number(key.slice(1))
+      return number <= 0x10ffff ? String.fromCodePoint(number) : ''
+    })
+    const plain = decodeEntities(decodeEntities(unescapeText(value)))
+    const compact = plain.replace(/[\p{Cc}\p{Cf}]/gu, '')
+      .replace(/%([\da-f]{2})/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16)))
+    if (/(?:https?\s*:|[:\/\\][\/\\]{2}|\/\/[^\s]|\bwww\.|\b(?:mailto|data|javascript)\s*:|[?&][^\s&=]{1,60}=|\b[\w-]*(?:token|sesskey|secret|signature|api[_-]?key)\s*[:=])/i.test(compact) ||
+        /<\s*\/?\s*(?:script|style|iframe|object|svg)\b/i.test(compact)) return ''
+    return plain.replace(/<[^<>]*>/g, ' ')
+      .replace(/[\s\p{Cc}\p{Cf}]+/gu, ' ').trim().slice(0, limit).replace(/[\uD800-\uDBFF]$/, '').trimEnd()
+  }
+
+  function eventKey(fields, event) {
+    const sourceUid = unescapeText(fields.get('UID')?.value ?? '').trim()
+    const source = sourceUid ? 'uid\0' + sourceUid : 'event\0' + JSON.stringify([event.date, event.time, event.title])
+    let hash = 0xcbf29ce484222325n
+    for (let index = 0; index < source.length; index++) {
+      hash = BigInt.asUintN(64, (hash ^ BigInt(source.charCodeAt(index))) * 0x100000001b3n)
+    }
+    return hash.toString(16).padStart(16, '0')
+  }
+
+  function readEvent(fields, formatters) {
+    if (!fields || fields.get('STATUS')?.value.trim().toUpperCase() === 'CANCELLED' ||
+        recurrenceFields.some(name => fields.has(name))) return null
+    const start = readStart(fields.get('DTSTART'), formatters)
+    const title = readLabel(fields.get('SUMMARY')?.value ?? '', 140)
+    if (!start || !title) return null
+    const place = readLabel(fields.get('LOCATION')?.value ?? '', 90)
+    const event = {title, ...start, place}
+    return {uid: eventKey(fields, event), ...event}
+  }
+
+  return function parseCalendar(text) {
+    if (typeof text !== 'string') throw invalidFile()
+    checkSize(text)
+    const events = []
+    const seen = new Set()
+    const formatters = new Map()
+    const components = []
+    let opened = false
+    let eventCount = 0
+    let skipped = 0
+    let fields = null
+    for (const line of unfoldLines(text)) {
+      if (!line.trim()) continue
+      const marker = /^(BEGIN|END):([a-z0-9-]+)$/i.exec(line)
+      if (marker) {
+        const type = marker[2].toUpperCase()
+        if (marker[1].toUpperCase() === 'BEGIN') {
+          if (components.length === 0) {
+            if (opened || type !== 'VCALENDAR') throw invalidFile()
+            opened = true
+          } else if (type === 'VCALENDAR') throw invalidFile()
+          if (components.length === 1 && type === 'VEVENT') {
+            eventCount++
+            fields = eventCount <= maxEvents ? new Map() : null
+          }
+          components.push(type)
+        } else {
+          if (components.pop() !== type) throw invalidFile()
+          if (components.length === 1 && type === 'VEVENT') {
+            const event = readEvent(fields, formatters)
+            if (!event || seen.has(event.uid)) skipped++
+            else {
+              seen.add(event.uid)
+              events.push(event)
+            }
+            fields = null
+          }
+        }
+        continue
+      }
+      if (!components.length || /^(BEGIN|END)[:;]/i.test(line)) throw invalidFile()
+      const name = /^[a-z0-9-]+(?=[:;])/i.exec(line)?.[0].toUpperCase()
+      if (!name) {
+        if (components.length === 1) throw invalidFile()
+        if (components.length === 2) fields = null
+      }
+      if (!fields || components.length !== 2) continue
+      if (!eventFields.has(name)) continue
+      const field = readField(line, name)
+      if (!field || fields.has(name)) fields = null
+      else fields.set(name, field)
+    }
+    if (!opened || components.length) throw invalidFile()
+    return {events, skipped}
+  }
+})()
+
+;
+// Задания и расписание остаются на устройстве. Страницы с конспектами их не перезаписывают.
+const school=null
+const tasksKey=dbName+'-tasks', weekKey=dbName+'-weeks'
+const irkutsk=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Irkutsk',year:'numeric',month:'2-digit',day:'2-digit'})
+const todayInTown=()=>irkutsk.format(Date.now())
+const atDay=d=>new Date(d+'T00:00:00Z')
+const dayLabel=(d,opts={day:'numeric',month:'long'})=>atDay(d).toLocaleDateString('ru-RU',{timeZone:'UTC',...opts})
+const shiftDay=(d,n)=>new Date(+atDay(d)+n*86400000).toISOString().slice(0,10)
+const weekStart=d=>shiftDay(d,-((atDay(d).getUTCDay()+6)%7))
+const niceDay=d=>d===todayInTown()?'Сегодня':d===shiftDay(todayInTown(),1)?'Завтра':dayLabel(d,{day:'numeric',month:'short',...(d.slice(0,4)!==todayInTown().slice(0,4)?{year:'numeric'}:{})})
+const taskWhen=x=>niceDay(x.date)+(x.time?' · '+x.time:'')
+function validDay(d){
+ return typeof d==='string'&&/^(19|20|21)\d{2}-\d\d-\d\d$/.test(d)&&Number.isFinite(+atDay(d))&&shiftDay(d,0)===d
+}
+const allowedTime=t=>typeof t==='string'&&(!t||/^([01]\d|2[0-3]):[0-5]\d$/.test(t))
+function checkTasks(entries){
+ if(!Array.isArray(entries)||entries.length>700)throw Error('Слишком много заданий')
+ const ids=new Set()
+ return entries.map(({id,title,date,time,topic,note,done})=>{
+  if(typeof id!=='string'||!/^[\w.-]{1,100}$/.test(id)||ids.has(id)||
+    typeof title!=='string'||!title.trim()||title.length>140||!validDay(date)||!allowedTime(time)||
+    typeof topic!=='string'||(topic&&!/^[a-z][a-z0-9-]{0,60}(\/[a-z][a-z0-9-]{0,60})?$/.test(topic))||
+    typeof note!=='string'||note.length>1000||typeof done!=='boolean')throw Error('Запись не прошла проверку')
+  ids.add(id)
+  return {id,title,date,time,topic,note,done}
+ })
+}
+function taskList(){
+ try{return checkTasks(JSON.parse(localStorage.getItem(tasksKey)||'[]')).sort((a,b)=>(a.date+(a.time||'24:00')).localeCompare(b.date+(b.time||'24:00')))}
+ catch{return null}
+}
+function setTasks(items){
+ if(!doc||!stored)throw Error('Открой библиотеку заново.')
+ if(items.length>700)throw Error('Лимит в 700 записей. Удали ненужные выполненные задания.')
+ try{localStorage.setItem(tasksKey,JSON.stringify(checkTasks(items)))}
+ catch{throw Error('Не удалось сохранить задания. Проверь дату и свободное место.')}
+}
+function planPreview(){
+ const task=taskList()?.find(t=>!t.done)
+ const date=task?.date||todayInTown()
+ const label=task?taskWhen(task):'К парам'
+ return link('plan',`<span class="date-stamp"><b>${dayLabel(date,{day:'numeric'})}</b>${dayLabel(date,{weekday:'short'})}</span>
+ <span class="peek-copy"><strong>${esc(label)}</strong><span>${task?esc(task.title):'Расписание и задания'}</span></span>${i('more',18)}`,'peek'+(task&&task.date<todayInTown()?' late':''),'К парам · '+esc(task?label+' · '+task.title:'Расписание и задания'))
+}
+const planButton=(act,label,cls='text-btn',aria='')=>`<button type="button" class="${cls}" data-plan="${act}" ${aria?'aria-label="'+esc(aria)+'"':''}>${label}</button>`
+const outside=(url,label)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="outside">${label}${i('external',16)}</a>`
+const taskDialog=()=>document.getElementById('planner')
+let planTab='',weekViewed='',requestNumber=0
+function planPage(){
+ renderTop('','Предметы',planButton('add',i('plus',18)+'Добавить','mini'))
+ const items=taskList()
+ if(!planTab)planTab=school&&!items?.some(x=>!x.done)?'week':'tasks'
+ main.innerHTML=`<div class="wrap plan"><h1>К парам</h1>
+ <div class="choice" role="group" aria-label="К парам">
+ <button data-plan="tasks" aria-pressed="${planTab==='tasks'}">Задания</button>
+ <button data-plan="week" aria-pressed="${planTab==='week'}">Расписание</button></div><div id="agenda"></div></div>`
+ if(planTab==='week')showWeek()
+ else showTasks(items)
+}
+function targetInfo(key){
+ const rec=listOf().find(x=>x.key===key)
+ if(rec)return {url:'t/'+rec.key+'?from=plan',name:rec.t.title}
+ const s=doc.subjects.find(x=>x.id===key)
+ return s?{url:'s/'+s.id+'?from=plan',name:s.title}:null
+}
+function showTasks(items=taskList()){
+ const box=$('#agenda')
+ if(!items){box.innerHTML='<p class="notice">Не удалось прочитать задания. Данные оставлены на устройстве.</p>';return}
+ const open=items.filter(t=>!t.done),done=items.filter(t=>t.done)
+ const row=x=>{
+   const target=targetInfo(x.topic)
+   return `<div class="task-row${x.done?' finished':''}" data-id="${x.id}">
+     ${planButton('toggle',x.done?i('check',16):'','task-toggle',x.done?'Вернуть в работу':'Отметить выполненным')}
+     <div class="task-content">
+      <button type="button" class="task-edit" data-plan="edit"><span class="due${!x.done&&x.date<todayInTown()?' overdue':''}">${esc(taskWhen(x))}</span><strong>${esc(x.title)}</strong>
+       ${x.note?'<span class="small task-note">'+esc(x.note)+'</span>':''}</button>
+      ${target?link(target.url,i('book',17)+esc(target.name),'task-topic'):''}
+     </div>${planButton('edit',i('edit',18),'ico task-pen','Изменить задание')}</div>`
+ }
+ box.innerHTML=`${open.length?'<div class="list">'+open.map(row).join('')+'</div>':
+  '<div class="plan-empty"><span class="emblem">'+i(done.length?'ok':'book')+'</span><h3>'+(done.length?'На сегодня всё готово':'Заданий пока нет')+'</h3><p class="small">Добавь задание и выбери конспект, который пригодится на паре.</p></div>'}
+ ${done.length?'<details id="completed"><summary>Выполнено · '+done.length+'</summary><div class="list">'+done.reverse().map(row).join('')+'</div></details>':''}
+ <section class="moodle"><h2>Moodle</h2><p class="small">Скачай календарь в формате .ics и выбери нужные события. При изменении сроков загрузи файл заново.</p>
+ <div class="plan-options">${outside('https://el.istu.edu/calendar/export.php','Экспорт в Moodle') }${planButton('import',i('down',17)+'Выбрать .ics','mini')}</div>
+ <input id="ics-file" type="file" accept=".ics,text/calendar" hidden></section>
+ <p class="small local-info">Задания хранятся на этом устройстве. Время иркутское.</p>`
+ $('#ics-file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)pickCalendar(f)}
+}
+function planModal(title,content){
+ const modal=taskDialog()
+ modal.innerHTML=`<div class="between"><h2 id="planTitle">${esc(title)}</h2>${planButton('cancel',i('close'),'ico','Закрыть')}</div>
+ <form class="stack">${content}<p role="alert" class="notice"></p></form>`
+ if(!modal.open)modal.showModal()
+ modal.scrollTop=0
+ return modal.querySelector('form')
+}
+function planError(msg){
+ if(taskDialog().open)taskDialog().querySelector('[role=alert]').textContent=msg
+ else notify(msg)
+}
+function commitTasks(items,msg){
+ try{setTasks(items)}catch(e){planError(e.message);return}
+ taskDialog().close()
+ planTab='tasks'
+ if(current==='plan'){
+   planPage()
+ }
+ notify(msg)
+}
+function editTask(entry={}){
+ const chosen=entry.topic||''
+ const option=(val,label)=>`<option value="${val}" ${chosen===val?'selected':''}>${esc(label)}</option>`
+ const options=doc.subjects.map(s=>`<optgroup label="${esc(s.title)}">${option(s.id,s.title+' · весь предмет')}${s.topics.map(t=>option(s.id+'/'+t.id,t.label+' · '+t.title)).join('')}</optgroup>`).join('')
+ const form=planModal(entry.id?'Изменить задание':'Новое задание',`
+ <label>Что сделать<input name="title" value="${esc(entry.title||'')}" maxlength="140" placeholder="Например, защитить ЛР 4" required></label>
+ <div class="date-time"><label>К какому дню<input type="date" name="date" min="1900-01-01" max="2199-12-31" required value="${entry.date||todayInTown()}"></label>
+ <label>Время<input type="time" name="time" value="${entry.time||''}"></label></div>
+ <label>Материал<select name="topic"><option value="">Без привязки</option>${options}</select></label>
+ <label>Заметка<textarea name="note" rows="2" maxlength="1000" placeholder="Что взять с собой, что спросят…">${esc(entry.note||'')}</textarea></label>
+ <button class="primary" type="submit">Сохранить</button>${entry.id?planButton('delete','Удалить задание','text-btn danger'):''}`)
+ const remove=form.querySelector('[data-plan="delete"]')
+ if(remove)remove.onclick=()=>{
+   if(!confirm('Удалить это задание?'))return
+   const items=taskList()
+   if(items&&JSON.stringify(items.find(x=>x.id===entry.id))!==JSON.stringify(entry)){planError('Задание изменилось в другой вкладке. Открой его заново.');return}
+   if(items)commitTasks(items.filter(x=>x.id!==entry.id),'Задание удалено')
+ }
+ form.onsubmit=e=>{
+   e.preventDefault()
+   const data=Object.fromEntries(new FormData(form))
+   data.title=data.title.trim();data.note=data.note.trim()
+   if(!data.title){planError('Напиши, что нужно сделать.');return}
+   const items=taskList()
+   if(!items){planError('Не удалось прочитать старые задания.');return}
+   const pos=items.findIndex(x=>x.id===entry.id)
+   if(entry.id&&pos<0){planError('Запись уже удалена.');return}
+   if(entry.id&&JSON.stringify(items[pos])!==JSON.stringify(entry)){planError('Задание изменилось в другой вкладке. Открой его заново.');return}
+   if(pos<0)items.push({...data,id:'t-'+crypto.randomUUID(),done:false})
+   else items[pos]={...items[pos],...data}
+   commitTasks(items,'Сохранено в «К парам»')
+ }
+}
+function matchCourse(name){
+ const value=name.toLowerCase().replaceAll('ё','е')
+ const aliases={oop:['объектно-ориентированное программирование','объектно ориентированное программирование'],net:['инфокоммуникационные системы и сети','компьютерные сети'],db:['базы данных'],os:['операционные системы']}
+ return doc.subjects.find(s=>[s.title.toLowerCase(),...(aliases[s.id]||[])].some(label=>label.length>4?value.includes(label):value.split(/[^а-яa-z0-9]+/).includes(label)))?.id||''
+}
+async function pickCalendar(file){
+ try{
+   if(file.size>2097152)throw Error('Выбери файл .ics до 2 МБ.')
+   const text=await file.text()
+   if(!doc||current!=='plan'||taskDialog().open||planTab!=='tasks')return
+   const {events,skipped}=parseCalendar(text)
+   const items=taskList()
+   if(!items)throw Error('Проверь сохраненные задания.')
+   const available=events.filter(x=>validDay(x.date)&&allowedTime(x.time)).sort((a,b)=>a.date.localeCompare(b.date)||a.time.localeCompare(b.time))
+   if(!available.length)throw Error('Подходящих событий нет. Нужен .ics с разовыми событиями.')
+   const choices=available.map(x=>{
+     const old=items.find(t=>t.id==='ics-'+x.uid)
+     const changed=old&&(old.date!==x.date||old.time!==x.time)
+     return {...x,old,changed}
+   })
+   const form=planModal('Из календаря',`<p class="small">Выбери события. У знакомых заданий можно обновить срок. Заметки и привязки сохранятся. Время иркутское.</p>
+     ${skipped||available.length!==events.length?'<p class="small">Пропущено повторов или неподдерживаемых событий: '+(skipped+events.length-available.length)+'.</p>':''}
+     <div class="event-list">${choices.map((x,k)=>`<label class="event-check"><input type="checkbox" value="${k}" ${x.old&&!x.changed?'disabled':x.date>=todayInTown()?'checked':''}>
+      <span>${esc(x.title)}<small>${esc(taskWhen(x))}${x.old?x.changed?' · новый срок':' · уже добавлено':''}</small></span></label>`).join('')}</div>
+     <button class="primary" type="submit">Сохранить выбранные</button>`)
+   form.onsubmit=e=>{
+     e.preventDefault()
+     const selected=[...form.querySelectorAll('input:checked:not(:disabled)')].map(input=>choices[Number(input.value)])
+     if(!selected.length){planError('Выбери новые события или закрой окно.');return}
+     const currentItems=taskList()
+     if(!currentItems){planError('Не удалось прочитать задания.');return}
+     for(const x of selected){
+       const id='ics-'+x.uid, old=currentItems.find(t=>t.id===id)
+       if(old){old.date=x.date;old.time=x.time}
+       else currentItems.push({id,date:x.date,time:x.time,title:x.title,note:x.place||'',topic:matchCourse(x.title),done:false})
+     }
+     commitTasks(currentItems,'Сохранено событий: '+selected.length)
+   }
+ }catch(e){notify(e.message||'Не удалось открыть календарь')}
+}
+let weekData=[]
+function normalWeek(data,first){
+ if(data?.monday!==first||!Array.isArray(data.lessons)||data.lessons.length>180)throw Error()
+ for(const x of data.lessons){
+  if(!validDay(x.date)||weekStart(x.date)!==first||!allowedTime(x.time)||!x.time||
+   !['title','kind','place','group','note'].every(k=>typeof x[k]==='string'&&x[k].length<800))throw Error()
+ }
+ return data.lessons
+}
+function cachedWeeks(){
+ try{
+   const data=JSON.parse(localStorage.getItem(weekKey)||'[]')
+   return data.filter(w=>validDay(w.monday)&&Number.isSafeInteger(w.saved)&&normalWeek(w,w.monday)).slice(0,5)
+ }catch{return []}
+}
+function weekHTML(data){
+ const today=todayInTown()
+ weekData=data.lessons
+ if(!weekData.length)return '<p class="empty">На эту неделю в расписании ИРНИТУ нет занятий.</p>'
+ let day=''
+ return weekData.map((x,j)=>{
+   const target=targetInfo(matchCourse(x.title)), fresh=day!==x.date
+   day=x.date
+   const info=[x.kind,x.place,x.group.replace(school.group,'').trim()].filter(Boolean).join(' · ')
+   return `${fresh?'<h3 class="day-name'+(day===today?' current-day':'')+'">'+dayLabel(day,{weekday:'long',day:'numeric',month:'long'})+'</h3>':''}
+    <article class="lesson"><time>${esc(x.time)}</time><div>
+     ${target?link(target.url,esc(x.title),'lesson-name'): '<strong>'+esc(x.title)+'</strong>'}
+     <p class="small">${esc(info)}</p>${x.note?'<p class="move-note">'+esc(x.note)+'</p>':''}</div>
+     ${planButton('lesson-'+j,i('plus',18),'ico','Задание к паре в '+x.time+' · '+x.title)}</article>`
+ }).join('')
+}
+async function showWeek(force=false){
+ const box=$('#agenda'),token=++requestNumber
+ if(!school){
+   box.innerHTML=`<div class="plan-empty"><h3>Расписание ИРНИТУ</h3><p class="small">На этом сайте расписание доступно по ссылке. Выбери свою группу на сайте университета.</p>${outside('https://www.istu.edu/raspisanie/','Открыть расписание')}</div>`
+   return
+ }
+ const start=weekStart(todayInTown())
+ const day=weekViewed||start
+ const weeks=cachedWeeks(),cached=weeks.find(x=>x.monday===day)
+ const dateText=dayLabel(day,{day:'numeric',month:'short'})+' — '+dayLabel(shiftDay(day,6),{day:'numeric',month:'short'})
+ const web=school.url+day.split('-').reverse().join('.')+'/'
+ box.innerHTML=`<div class="week-nav">${planButton('prev',i('back'),'ico','Предыдущая неделя')}<div><b>${dateText}</b>
+  <span class="small">${esc(school.group)} · Иркутск</span></div>${planButton('next',i('more'),'ico','Следующая неделя')}</div>
+  <div class="between week-top">${outside(web,'На сайте ИРНИТУ') }${day===start?'':planButton('now','К этой неделе')}</div>
+  <p id="week-status" aria-live="polite" class="small"></p><div id="period"></div>`
+ box.querySelector('[data-plan="prev"]').disabled=day<=shiftDay(start,-56)
+ box.querySelector('[data-plan="next"]').disabled=day>=shiftDay(start,56)
+ const status=$('#week-status'),period=$('#period')
+ const valid=()=>doc&&token===requestNumber&&box.isConnected&&planTab==='week'&&current==='plan'
+ function paint(data,reason=''){
+   const stamp=data?new Date(data.saved).toLocaleString('ru-RU',{timeZone:'Asia/Irkutsk',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''
+   status.innerHTML='<span>'+esc(reason+(data?'Сохранено '+stamp:''))+'</span>'+planButton('reload',i('sync',16),'ico','Обновить расписание')
+   period.innerHTML=data?weekHTML(data):''
+ }
+ if(cached)paint(cached)
+ else{weekData=[];status.textContent='Загружаю расписание…'}
+ if(!navigator.onLine){paint(cached,cached?'Без сети. ':'Без сети. Эта неделя ещё не сохранена.');return}
+ if(!force&&cached&&Date.now()-cached.saved<15*60000&&cached.saved<=Date.now())return
+ if(cached)status.textContent='Проверяю изменения…'
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),11500)
+ try{
+   const result=await fetch('./week?monday='+day,{cache:'no-store',signal:controller.signal,redirect:'error'})
+   if(!result.ok)throw Error()
+   const json=await result.json()
+   const data={monday:day,lessons:normalWeek(json,day),saved:Date.now()}
+   if(!valid())return
+   try{localStorage.setItem(weekKey,JSON.stringify([data,...cachedWeeks().filter(x=>x.monday!==day)].slice(0,5)));paint(data)}
+   catch{period.innerHTML=weekHTML(data);status.textContent='Не удалось сохранить неделю без сети.'}
+ }catch{if(valid())paint(cached,cached?'Не удалось обновить. ':'Не удалось получить неделю. Открой сайт ИРНИТУ или повтори попытку.')}
+ finally{clearTimeout(timeout)}
+}
+function planClick(e){
+ if(!doc)return
+ const btn=e.target.closest('button[data-plan]')
+ if(!btn)return
+ const act=btn.dataset.plan
+ if(act==='cancel'){taskDialog().close();return}
+ if(act==='tasks'||act==='week'){planTab=act;planPage();return}
+ if(act==='add'){editTask();return}
+ if(act==='schedule-topic'){editTask({topic:currentKey,title:'Повторить «'+quiz.rec.t.title+'»'});return}
+ if(act==='edit'||act==='toggle'){
+   const items=taskList(),entry=items?.find(t=>t.id===btn.closest('[data-id]')?.dataset.id)
+   if(!entry){notify('Задание изменено в другой вкладке.');planPage();return}
+   if(act==='edit')editTask(entry)
+   else{entry.done=!entry.done;commitTasks(items,entry.done?'Выполнено':'Снова в работе')}
+ }
+ if(act==='import')$('#ics-file').click()
+ if(['prev','next','now','reload'].includes(act)){
+   weekViewed=act==='now'?'':shiftDay(weekViewed||weekStart(todayInTown()),act==='prev'?-7:act==='next'?7:0)
+   showWeek(act==='reload')
+ }
+ if(act.startsWith('lesson-')){
+   const x=weekData[Number(act.slice(7))]
+   if(x){
+     const topic=matchCourse(x.title),course=doc.subjects.find(s=>s.id===topic)
+     editTask({topic,title:('Подготовиться · '+(course?.title||x.title)).slice(0,140),date:x.date,time:x.time,note:[x.kind,x.place,x.group.replace(school.group,'').trim()].filter(Boolean).join(' · ').slice(0,1000)})
+   }
+ }
+}
+document.addEventListener('click',planClick)
+window.addEventListener('storage',e=>{
+ if(e.key!==tasksKey||!doc||taskDialog().open)return
+ if(current==='plan'&&planTab==='tasks')showTasks()
+ if(!current)home()
+})
+
+;
+const $=q=>document.querySelector(q), head=$('header'), main=$('main'), dialog=$('#library-panel')
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
 const listOf=()=>doc.subjects.flatMap(s=>s.topics.map(t=>({s,t,key:s.id+'/'+t.id})))
 const link=(url,inside,cls,alt='')=>`<a href="#${url}" class="${cls}" ${alt?'aria-label="'+esc(alt)+'"':''}>${inside}</a>`
 const button=(act,inside,cls='primary',alt='')=>`<button type="button" class="${cls}" data-do="${act}" ${alt?'aria-label="'+esc(alt)+'"':''}>${inside}</button>`
 const brand=`<span class="brand">${mark}Pocket</span>`
-let prefs={last:'',modes:{},favorites:[],scroll:{},weak:{},tabs:{},expanded:{}}
+const defaultPrefs=()=>({last:'',modes:{},favorites:[],scroll:{},weak:{},tabs:{},expanded:{},notes:{}})
+let prefs=defaultPrefs(),baseline=defaultPrefs(),lastState=null
 let current='',currentKey='',pendingDoc,query='',toastTimer,scrollTimer,pageKey='',quiz
-const getPref=()=>{try{Object.assign(prefs,JSON.parse(localStorage.getItem(dbName)||'{}'))}catch{}}
-function save(){if(!doc)return;try{localStorage.setItem(dbName,JSON.stringify(prefs))}catch{notify('Не удалось сохранить позицию чтения')}}
+function trackPrefs(raw){
+ lastState=raw
+ prefs=Object.assign(defaultPrefs(),JSON.parse(raw||'{}'))
+ baseline=structuredClone(prefs)
+}
+const getPref=()=>{try{trackPrefs(localStorage.getItem(dbName))}catch{}}
+function save(){
+ if(!doc||!stored)return
+ try{
+   const raw=localStorage.getItem(dbName)
+   if(raw!==lastState){
+     const next=Object.assign(defaultPrefs(),JSON.parse(raw||'{}'))
+     if(prefs.last!==baseline.last)next.last=prefs.last
+     for(const k of ['modes','scroll','weak','tabs','expanded','notes']){
+       for(const [id,value] of Object.entries(prefs[k])){
+         if(JSON.stringify(value)!==JSON.stringify(baseline[k][id]))next[k][id]=value
+       }
+     }
+     const keep=new Set(next.favorites)
+     for(const key of baseline.favorites)if(!prefs.favorites.includes(key))keep.delete(key)
+     for(const key of prefs.favorites)if(!baseline.favorites.includes(key))keep.add(key)
+     next.favorites=[...keep]
+     prefs=next
+   }
+   const value=JSON.stringify(prefs)
+   if(value!==raw)localStorage.setItem(dbName,value)
+   if(value!==lastState){lastState=value;baseline=structuredClone(prefs)}
+   return true
+ }catch{notify('Не удалось сохранить изменения. Проверь свободное место.');return false}
+}
 function notify(msg){clearTimeout(toastTimer);$('#toast').textContent=msg;toastTimer=setTimeout(()=>$('#toast').textContent='',3500)}
 function emblem(icon){return `<span class="emblem tone-${icon}">${i(icon,23)}</span>`}
 function goHome(){if(location.hash)location.hash='';else show()}
@@ -547,8 +1101,8 @@ function renderTop(parent,caption,extra=''){
 function unlock(msg=''){
  head.innerHTML=brand
  main.innerHTML=`<div class="unlock">${art}<h1>Твоя библиотека</h1>
-   <p class="lead">${remoteLibrary?'Вставь код из личной карточки Pocket. Он останется в этом браузере.':'Выбери файл Pocket.bin из «Файлов» и вставь код из личной карточки. Обе вещи нужны только при подключении.'}</p>
-   <form id="unlock">${remoteLibrary?'':'<label for="package">Файл библиотеки</label><input id="package" type="file" required>'}<label for="key">Код подключения</label><input id="key" type="password" placeholder="22 знака" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="none" required>
+   <p class="lead">${remoteLibrary?'Открой на Mac файл Pocket-access.html. Нажми «Скопировать код» и вставь его сюда.':'Выбери файл Pocket.bin из «Файлов» и вставь код из личной карточки. Обе вещи нужны только при подключении.'}</p>
+   <form id="unlock" novalidate>${remoteLibrary?'':'<label for="package">Файл библиотеки</label><input id="package" type="file" required>'}<label for="key">Код подключения</label><input id="key" type="password" placeholder="22 знака" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="none" required>
    <p id="error" class="notice" role="alert">${esc(msg)}</p><button class="primary" type="submit">Открыть библиотеку ${i('arrow',19)}</button></form>
    <details ${/iPhone/.test(navigator.userAgent)&&!navigator.standalone?'open':''}><summary>Как добавить на iPhone?</summary>
    <p class="small">В Safari нажми «Поделиться» → «На экран Домой». Выбери «Открыть как веб-приложение». Запусти Pocket с иконки, потом введи код и дождись «Скачано».</p></details>
@@ -560,6 +1114,7 @@ function unlock(msg=''){
    working=true;submit.disabled=true;submit.textContent='Подключаю…';$('#error').textContent=''
    try{
      if(!db)await openDatabase()
+     if(!$('#key').value.trim()){ $('#key').focus();throw Error('Код из 22 знаков находится в карточке Pocket-access.html на Mac.') }
      const key=await decodeKey($('#key').value.trim())
      doc=await download(key,$('#package')?.files?.[0])
      if(!doc)throw Error('Переоткрой приложение.')
@@ -579,7 +1134,7 @@ function home(){
  const saved=all.filter(x=>prefs.favorites.includes(x.key))
  const n=key=>{let count=key.topics.length;return count+' '+(count%100>=11&&count%100<=14?'тем':count%10===1?'тема':[2,3,4].includes(count%10)?'темы':'тем')}
  main.innerHTML=`<div class="home-grid"><div><h2>${prefs.last?'Продолжить':'Начать подготовку'}</h2>
-  ${link('t/'+key,art+`<span class="eyebrow">${esc(s.title)} · ${esc(t.label)}</span><strong class="title ${t.title.length>16?'long-title':''}">${esc(t.title)}</strong><span class="meta">${kindName(t)} · ${prefs.modes[key]==='full'?'Подробно':'Кратко'}</span><span class="go">${prefs.last?'Читать дальше':'Открыть'} ${i('arrow',18)}</span>`,'hero')}</div>
+  ${link('t/'+key,art+`<span class="eyebrow">${esc(s.title)} · ${esc(t.label)}</span><strong class="title ${t.title.length>16?'long-title':''}">${esc(t.title)}</strong><span class="meta">${kindName(t)} · ${prefs.modes[key]==='full'?'Подробно':'Кратко'}</span><span class="go">${prefs.last?'Читать дальше':'Открыть'} ${i('arrow',18)}</span>`,'hero')}${planPreview()}</div>
   <div><h2>Предметы</h2><div class="tiles">${doc.subjects.map(sub=>link('s/'+sub.id,`<span class="between">${emblem(sub.icon)}${i('more',16)}</span><span><strong>${esc(sub.title)}</strong><span class="small">${n(sub)}</span></span>`,'tile')).join('')}</div></div></div>
   ${saved.length?`<section class="chunk"><h2>Закладки</h2><div class="list bookmarks">${saved.map(x=>topicRow(x)).join('')}</div></section>`:''}
   <section class="chunk"><h2>Повторить</h2><div id="weak"></div></section>`
@@ -591,8 +1146,8 @@ function renderWeak(){
  $('#weak').className='list bookmarks'
  $('#weak').innerHTML=weak.map(({rec,q})=>link('t/'+rec.key+'?q='+rec.t.questions.indexOf(q),i('cards')+`<span class="info"><strong>${esc(q[0])}</strong><span class="small">${esc(rec.t.title)}</span></span>`+i('more',18),'line')).join('')
 }
-function subject(s){
- renderTop('','Предметы',link('find',i('search'),'ico','Поиск'))
+function subject(s,viaPlan=false){
+ renderTop(viaPlan?'plan':'',viaPlan?'К парам':'Предметы',link('find',i('search'),'ico','Поиск'))
  const active=prefs.tabs[s.id]||(s.topics.some(t=>t.kind==='theory')?'theory':'defense')
  const rows=listOf().filter(r=>r.s===s&&r.t.kind===active)
  main.innerHTML=`<div class="wrap"><div class="heading">${emblem(s.icon)}<h1>${esc(s.title)}</h1></div>
@@ -600,12 +1155,18 @@ function subject(s){
 }
 function searchPage(){
  renderTop('','Предметы')
- main.innerHTML=`<div class="wrap"><h1>Поиск</h1><label class="search">${i('search',20)}<input type="search" placeholder="Тема, предмет или фрагмент кода" aria-label="Поиск по библиотеке" autocapitalize="off" value="${esc(query)}"></label><div id="results" class="list"></div></div>`
+ main.innerHTML=`<div class="wrap"><h1>Поиск</h1><label class="search">${i('search',20)}<input type="search" placeholder="Тема, заметка или фрагмент кода" aria-label="Поиск по библиотеке" autocapitalize="off" value="${esc(query)}"></label><div id="results" class="list"></div></div>`
  const inp=$('.search input')
+ const norm=x=>x.toLowerCase().replaceAll('ё','е').replace(/[^а-яa-z0-9]+/g,' ').replace(/л(?:абораторн(?:ая|ую|ой)(?: работ[аыу])?|аб|р) *(\d+)/g,'лр$1').trim()
+ const index=listOf().map(rec=>{
+   const {s,t,key}=rec
+   const title=norm([s.title,t.label,t.title,kindName(t),({db:'БД SQL',oop:'Java',os:'ОС',net:'ИКСС'})[s.id]||''].join(' '))
+   const body=norm([title,prefs.notes?.[key],...t.brief,...t.sections.flatMap(p=>[p.title,p.text,p.code,...(p.details||[]).flat()]),...t.questions.flat()].join(' '))
+   return {rec,title,body}
+ })
  function results(){
-   const norm=x=>x.toLowerCase().replaceAll('ё','е').replace(/[^а-яa-z0-9]/g,'')
-   const q=norm(query)
-   $('#results').innerHTML=listOf().filter(({s,t})=>norm(s.title+kindName(t)+JSON.stringify(t)).includes(q)).map(rec=>topicRow(rec,'?from=find')).join('')||'<p class="empty">Ничего не нашлось. Попробуй другое слово.</p>'
+   const words=norm(query).split(' ')
+   $('#results').innerHTML=index.filter(x=>words.every(w=>x.body.includes(w))).sort((a,b)=>Number(words.every(w=>b.title.includes(w)))-Number(words.every(w=>a.title.includes(w)))).map(x=>topicRow(x.rec,'?from=find')).join('')||'<p class="empty">Ничего не нашлось. Попробуй другое слово.</p>'
  }
  inp.oninput=()=>{query=inp.value;results()};results();if(!query)inp.focus({preventScroll:true})
 }
@@ -622,7 +1183,9 @@ function topic(rec,params){
  const from=params.get('from')==='find'
  const mode=prefs.modes[key]||'brief'
  pageKey=key+'-'+mode
- renderTop(from?'find':current==='t/'+key&&history.state?.home?'':'s/'+s.id,from?'Поиск':history.state?.home?'Предметы':s.title,markButton())
+ const viaPlan=params.get('from')==='plan'
+ renderTop(viaPlan?'plan':from?'find':history.state?.home?'':'s/'+s.id,viaPlan?'К парам':from?'Поиск':history.state?.home?'Предметы':s.title,
+  planButton('schedule-topic',i('calendar'),'ico','Добавить задание к теме')+markButton())
  prefs.last=key;prefs.tabs[s.id]=t.kind;save()
  const detail=t.sections.map((p,j)=>`<section id="section-${p.id}"><h2><small>${String(j+1).padStart(2,'0')}</small>${esc(p.title)}</h2><p>${esc(p.text)}</p>
  ${p.code?'<pre><code>'+highlight(p.code)+'</code></pre>':''}
@@ -670,21 +1233,23 @@ function assess(act){
 }
 function show(restore=true){
  if(!doc)return
+ if(taskDialog().open)taskDialog().close()
  current=location.hash.slice(1)
  const [route,qs='']=current.split('?')
- if(pendingDoc&&!route.startsWith('t/')){doc=pendingDoc;pendingDoc=null}
+ if(pendingDoc&&!route.startsWith('t/')&&route!=='plan'){doc=pendingDoc;pendingDoc=null}
  const [type,id,sub]=route.split('/')
  const rec=listOf().find(x=>x.key===id+'/'+sub)
  const course=doc.subjects.find(x=>x.id===id)
  pageKey='';currentKey='';quiz=null
- if(type==='s'&&course)subject(course)
+ if(type==='s'&&course)subject(course,new URLSearchParams(qs).get('from')==='plan')
+ else if(type==='plan')planPage()
  else if(type==='t'&&rec)topic(rec,new URLSearchParams(qs))
  else if(type==='find')searchPage()
  else home()
  if(type!=='find')main.focus({preventScroll:true})
  const dest=pageKey&&restore?prefs.scroll[pageKey]||0:0
  if(!qs.includes('q='))scrollTo(0,dest)
- document.title=type==='t'&&rec?rec.t.title+' · Pocket':course?course.title+' · Pocket':'Pocket'
+ document.title=type==='plan'?'К парам · Pocket':type==='t'&&rec?rec.t.title+' · Pocket':course?course.title+' · Pocket':'Pocket'
 }
 function remember(){
  if(!pageKey)return
@@ -692,14 +1257,17 @@ function remember(){
  clearTimeout(scrollTimer);scrollTimer=setTimeout(save,180)
 }
 function exportState(){
- const data={format:'pocket-progress-1',...prefs}
+ if(!save())return
+ const tasks=taskList()
+ if(!tasks){alert('Не удалось прочитать задания. Сохранение прервано.');return}
+ const data={format:'pocket-progress-1',...prefs,tasks}
  const url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}))
  const a=document.createElement('a');a.href=url;a.download='pocket-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),20000)
 }
 async function importState(file){
  if(!file)return
  try{
-  if(file.size>3000000)throw Error()
+  if(file.size>9000000)throw Error()
   const x=JSON.parse(await file.text())
   if(x.format!=='pocket-progress-1'||!Array.isArray(x.favorites))throw Error()
   const fresh={last:'',modes:{},favorites:[],scroll:{},weak:{},tabs:{},expanded:{},notes:{}}
@@ -714,7 +1282,22 @@ async function importState(file){
     if(Number.isFinite(x.scroll?.[k]))fresh.scroll[k]=x.scroll[k]
    }
   }
-  if(confirm('Заменить текущие заметки, закладки и прогресс из копии?')){prefs=fresh;save();dialog.close();show();notify('Отметки восстановлены')}
+  const tasks=x.tasks===undefined?null:checkTasks(x.tasks)
+  if(confirm('Заменить заметки, закладки, прогресс'+(tasks?' и задания':'')+' на этом устройстве данными из копии?')){
+    if(!doc||!stored)return
+    const previous=localStorage.getItem(dbName)
+    const raw=JSON.stringify(fresh)
+    try{
+      localStorage.setItem(dbName,raw)
+      if(tasks)setTasks(tasks)
+    }catch{
+      if(previous===null)localStorage.removeItem(dbName)
+      else if(localStorage.getItem(dbName)!==previous)localStorage.setItem(dbName,previous)
+      alert('Не удалось восстановить данные. Проверь свободное место.')
+      return
+    }
+    trackPrefs(raw);dialog.close();show();notify('Отметки восстановлены')
+  }
  }catch{alert('Не удалось прочитать копию Pocket. Изменения не внесены.')}
 }
 function panel(){
@@ -726,7 +1309,7 @@ function panel(){
  ${available?button('apply','Применить обновление'):remoteLibrary?button('refresh',i('sync',18)+'Проверить обновления','secondary'):''}
  <input id="package" type="file" hidden>
  ${button('import-library','Загрузить библиотеку из файла','secondary')}
- <p class="small">Заметки, трудные вопросы и закладки хранятся в этом браузере. Сохрани их перед сменой устройства.</p>
+ <p class="small">Задания, заметки, трудные вопросы и закладки хранятся в этом браузере. Сохрани их перед сменой устройства.</p>
  ${button('export','Сохранить отметки в файл','secondary')}
  <input id="restore" type="file" accept=".json,application/json" hidden>
  ${button('restore','Восстановить из файла','text-btn')}
@@ -745,7 +1328,7 @@ async function sync(manual=false,file){
   const found=await download(stored.key,file)
   lastCheck=Date.now();problem=''
   if(found){
-   if(currentKey||current==='find'){pendingDoc=found;notify('Библиотека обновлена. Новая версия откроется после выхода из темы.')}
+   if(currentKey||current==='find'||current==='plan'||taskDialog().open){pendingDoc=found;notify('Библиотека обновлена. Новая версия откроется после выхода из темы.')}
    else{doc=found;pendingDoc=null;show();notify('Новые материалы сохранены')}
   }
  }catch(e){problem=describeError(e)}
@@ -765,7 +1348,7 @@ document.addEventListener('click',async e=>{
  const el=e.target.closest('button[data-do]')
  if(!el)return
  const [act,arg]=el.dataset.do.split(':')
- if(act==='tab'){prefs.tabs[current.split('/')[1]]=arg;save();show()}
+ if(act==='tab'){prefs.tabs[current.split('/')[1].split('?')[0]]=arg;save();show()}
  if(act==='mode'&&(prefs.modes[currentKey]||'brief')!==arg){remember();prefs.modes[currentKey]=arg;save();show(false)}
  if(act==='favorite'){
   const on=prefs.favorites.includes(currentKey)
@@ -784,9 +1367,9 @@ document.addEventListener('click',async e=>{
  if(act==='import-library')$('#package').click()
  if(act==='restore')$('#restore').click()
  if(act==='disconnect'&&working){alert('Идет проверка обновлений. Повтори через несколько секунд.');return}
- if(act==='disconnect'&&!working&&confirm('Удалить с этого устройства библиотеку, ключ и все отметки? Для входа понадобится код.')){
+ if(act==='disconnect'&&!working&&confirm('Удалить с этого устройства библиотеку, ключ, все задания, расписание и отметки? Для входа понадобится код.')){
    await localWrite(null);clearTimeout(scrollTimer);stored=null;doc=null;pageKey=''
-   localStorage.removeItem(dbName);localStorage.setItem(dbName+'-logout',String(Date.now()));location.replace('./')
+   localStorage.removeItem(tasksKey);localStorage.removeItem(weekKey);localStorage.removeItem(dbName);localStorage.setItem(dbName+'-logout',String(Date.now()));location.replace('./')
  }
 })
 dialog.addEventListener('click',e=>{if(e.target===dialog&&e.target.getBoundingClientRect().top>e.clientY)dialog.close()})
@@ -803,7 +1386,18 @@ function forget(){
   clearTimeout(scrollTimer);stored=null;doc=null;pendingDoc=null;pageKey=''
   location.replace('./')
 }
-window.addEventListener('storage',e=>{if(doc&&e.key===dbName+'-logout')forget()})
+window.addEventListener('storage',e=>{
+ if(!doc)return
+ if(e.key===dbName+'-logout'){forget();return}
+ if(e.key!==dbName||!e.newValue||!save())return
+ if(!current)home()
+ if(currentKey){
+   const btn=$('[data-do="favorite"]')
+   if(btn)btn.outerHTML=markButton()
+   const note=$('#note')
+   if(note&&note!==document.activeElement)note.value=prefs.notes[currentKey]||''
+ }
+})
 window.addEventListener('pageshow',async e=>{if(e.persisted&&stored&&!(await localRead()))forget()})
 async function boot(){
  getPref();initWorker()

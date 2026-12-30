@@ -1,4 +1,4 @@
-const VERSION = 'a78a67251ff9f6d67d2b'
+const VERSION = 'ed62c375436de9589b15'
 const SCOPE_URL = new URL(self.registration.scope)
 const CACHE_PREFIX = `pocket-shell:${encodeURIComponent(SCOPE_URL.href)}:`
 const CACHE_NAME = `${CACHE_PREFIX}${VERSION}`
