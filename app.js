@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const remoteLibrary=false;
+const remoteLibrary=true;
 const paths={home:'M3 9 12 2l9 7v11q0 1-1 1h-5v-8H9v8H4q-1 0-1-1z',folder:'M2 5q0-2 2-2h6l3 3h7q2 0 2 2v10q0 2-2 2H4q-2 0-2-2z M2 10h20',cards:'M4 13 2 5l13-3 1 4M8 8h13v13H8z M11 13h7m-7 4h4',check:'M4 12l5 5L20 6',sync:'M4 10a8 8 0 0 1 14-4l2 3m0-5v5h-5M20 14A8 8 0 0 1 6 18l-2-3m0 5v-5h5',bolt:'M14 2 4 14h7l-1 8 10-12h-7z',back:'m15 5-7 7 7 7',more:'m9 5 7 7-7 7',arrow:'M3 12h17m-7-7 7 7-7 7',search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0zm-2 5 6 6',save:'M6 3h12v18l-6-4-6 4z',book:'M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15',code:'m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',db:'M3 6a9 3 0 1 0 18 0 9 3 0 1 0-18 0v12a9 3 0 1 0 18 0V6M3 12a9 3 0 1 0 18 0',net:'M9 2h6v6H9zM2 16h6v6H2zm14 0h6v6h-6zM12 8v4M5 16v-4h14v4',os:'M2 4h20v13H2zM12 17v4m-5 0h10M6 8l2 2-2 2m5 0h4',ok:'M21 12a9 9 0 1 1-9-9q2 0 3 .6M8 11l4 4 9-10',cloud:'M5 17a5 5 0 0 1 1-10 7 7 0 0 1 13 2 4 4 0 0 1 0 8M9 15l3 3 5-6',wifi:'M3 3l18 18M3 8a15 15 0 0 1 3-2m4-1q6-1 11 3M6 12q2-2 4-2m5 0 3 2M9 16q3-2 6 0M12 20v.2',close:'M5 5l14 14m0-14L5 19',down:'M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5'}
 function i(k,n=21,fill=false){return `<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="${fill?'currentColor':'none'}" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]}"/></svg>`}
 const mark='<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#6048c3"/><path d="M7 9h18v10l-9 6-9-6Z" fill="#fff"/><path d="M11 14l5 4 5-4" stroke="#6048c3" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path fill="#ffc16b" d="M18 5h5v8l-2.5-2-2.5 2z"/></svg>'
@@ -538,7 +538,7 @@ function updateBadge(){
   badge.innerHTML=upgrade?i('down',16)+'Обновить':ready?i('ok',16)+'Скачано':i('cloud',16)+'Загрузка'
   if(!upgrade&&!ready&&doc&&!working)badge.innerHTML=i('wifi',16)+'Проверить'
 }
-function top(parent,caption,extra=''){
+function renderTop(parent,caption,extra=''){
  const status=button('sync','Проверить','status','Состояние библиотеки')
  head.innerHTML=(caption?link(parent,i('back',20)+'<span>'+esc(caption)+'</span>','back'):brand)+
    '<div class="bar">'+(caption?extra:status+link('find',i('search',22),'ico','Поиск'))+'</div>'
@@ -574,7 +574,7 @@ const kindName=t=>t.kind==='defense'?'Защита':'Теория'
 const topicRow=({s,t,key},trail='')=>link('t/'+key+trail,emblem(s.icon)+`<span class="info"><strong>${esc(t.title)}</strong><span class="small">${esc(s.title)} · ${esc(t.label)}</span></span>`+i('more',18),'line')
 const choice=(act,active,labels)=>`<div class="choice" role="group" aria-label="${act==='mode'?'Объем материала':'Раздел предмета'}">${Object.entries(labels).map(([v,l])=>`<button data-do="${act}:${v}" aria-pressed="${v===active}">${l}</button>`).join('')}</div>`
 function home(){
- top()
+ renderTop()
  const all=listOf(), {s,t,key}=all.find(a=>a.key===prefs.last)||all[0]
  const saved=all.filter(x=>prefs.favorites.includes(x.key))
  const n=key=>{let count=key.topics.length;return count+' '+(count%100>=11&&count%100<=14?'тем':count%10===1?'тема':[2,3,4].includes(count%10)?'темы':'тем')}
@@ -592,14 +592,14 @@ function renderWeak(){
  $('#weak').innerHTML=weak.map(({rec,q})=>link('t/'+rec.key+'?q='+rec.t.questions.indexOf(q),i('cards')+`<span class="info"><strong>${esc(q[0])}</strong><span class="small">${esc(rec.t.title)}</span></span>`+i('more',18),'line')).join('')
 }
 function subject(s){
- top('','Предметы',link('find',i('search'),'ico','Поиск'))
+ renderTop('','Предметы',link('find',i('search'),'ico','Поиск'))
  const active=prefs.tabs[s.id]||(s.topics.some(t=>t.kind==='theory')?'theory':'defense')
  const rows=listOf().filter(r=>r.s===s&&r.t.kind===active)
  main.innerHTML=`<div class="wrap"><div class="heading">${emblem(s.icon)}<h1>${esc(s.title)}</h1></div>
  ${choice('tab',active,{theory:'Теория',defense:'Защита'})}<div class="list">${rows.map(r=>topicRow(r)).join('')||'<p class="empty">В этом разделе пока нет материалов.</p>'}</div></div>`
 }
 function searchPage(){
- top('','Предметы')
+ renderTop('','Предметы')
  main.innerHTML=`<div class="wrap"><h1>Поиск</h1><label class="search">${i('search',20)}<input type="search" placeholder="Тема, предмет или фрагмент кода" aria-label="Поиск по библиотеке" autocapitalize="off" value="${esc(query)}"></label><div id="results" class="list"></div></div>`
  const inp=$('.search input')
  function results(){
@@ -622,7 +622,7 @@ function topic(rec,params){
  const from=params.get('from')==='find'
  const mode=prefs.modes[key]||'brief'
  pageKey=key+'-'+mode
- top(from?'find':current==='t/'+key&&history.state?.home?'':'s/'+s.id,from?'Поиск':history.state?.home?'Предметы':s.title,markButton())
+ renderTop(from?'find':current==='t/'+key&&history.state?.home?'':'s/'+s.id,from?'Поиск':history.state?.home?'Предметы':s.title,markButton())
  prefs.last=key;prefs.tabs[s.id]=t.kind;save()
  const detail=t.sections.map((p,j)=>`<section id="section-${p.id}"><h2><small>${String(j+1).padStart(2,'0')}</small>${esc(p.title)}</h2><p>${esc(p.text)}</p>
  ${p.code?'<pre><code>'+highlight(p.code)+'</code></pre>':''}
@@ -672,6 +672,7 @@ function show(restore=true){
  if(!doc)return
  current=location.hash.slice(1)
  const [route,qs='']=current.split('?')
+ if(pendingDoc&&!route.startsWith('t/')){doc=pendingDoc;pendingDoc=null}
  const [type,id,sub]=route.split('/')
  const rec=listOf().find(x=>x.key===id+'/'+sub)
  const course=doc.subjects.find(x=>x.id===id)
@@ -744,7 +745,7 @@ async function sync(manual=false,file){
   const found=await download(stored.key,file)
   lastCheck=Date.now();problem=''
   if(found){
-   if(currentKey||current==='find')pendingDoc=found
+   if(currentKey||current==='find'){pendingDoc=found;notify('Библиотека обновлена. Новая версия откроется после выхода из темы.')}
    else{doc=found;pendingDoc=null;show();notify('Новые материалы сохранены')}
   }
  }catch(e){problem=describeError(e)}
